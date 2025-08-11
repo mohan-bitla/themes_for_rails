@@ -1,5 +1,21 @@
 # encoding: utf-8
+require 'rails'
+require 'active_support'
+require 'action_controller'
+require 'action_view'
+
+require 'themes_for_rails/version'
+require 'themes_for_rails/configuration'
+require 'themes_for_rails/common_methods'
+require 'themes_for_rails/url_helpers'
+require 'themes_for_rails/view_helpers'
+require 'themes_for_rails/action_controller'
+require 'themes_for_rails/railtie'
+
 module ThemesForRails
+  class Error < StandardError; end
+  class ThemeNotFoundError < Error; end
+  class InvalidThemeNameError < Error; end
 
   class << self
 
@@ -42,17 +58,4 @@ module ThemesForRails
     
   end
 end
-
-require 'active_support/dependencies'
-require 'themes_for_rails/interpolation'
-require 'themes_for_rails/config'
-require 'themes_for_rails/common_methods'
-require 'themes_for_rails/url_helpers'
-
-require 'themes_for_rails/action_view'
-require 'themes_for_rails/assets_controller'
-require 'themes_for_rails/action_controller'
-require 'themes_for_rails/action_mailer'
-require 'themes_for_rails/railtie'
-require 'themes_for_rails/routes'
 
